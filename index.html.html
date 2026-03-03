@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Interactive Communication Quiz </title>
+<style>
+:root{ --bg:#f6f8fa; --panel:#ffffff; --text:#24292f; --muted:#57606a; --primary:#0969da; --primary2:#1a7f37; --border: rgba(0,0,0,.10); --shadow: 0 10px 25px rgba(0,0,0,.15); --radius:16px; --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:var(--sans); background: radial-gradient(1200px 700px at 15% 10%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 55%), linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 90%, #000) 100%); color:var(--text); min-height:100vh; padding:20px; }
+.container{ max-width:800px; margin:0 auto; }
+.card{ background: var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+.header{ padding:20px; border-bottom:1px solid var(--border); background: color-mix(in srgb, var(--panel) 95%, #000); }
+.h1{ margin:0; font-size:22px; font-weight:800; }
+.p{ margin:6px 0 0; color:var(--muted); font-size:14px; }
+.body{ padding:20px; }
+.btn{ appearance:none; border:1px solid var(--border); background: color-mix(in srgb, var(--panel) 90%, #000); color:var(--text); padding:10px 16px; border-radius:12px; cursor:pointer; font-weight:700; font-size:14px; }
+.btn:hover{ filter:brightness(0.95); }
+.btn-primary{ border-color: transparent; color:#fff; background: linear-gradient(135deg, var(--primary), var(--primary2)); }
+.progress{ height:8px; border-radius:99px; background: rgba(0,0,0,0.05); overflow:hidden; margin-top:12px; }
+.bar{ height:100%; width:0%; background: var(--primary); transition: width 0.3s ease; }
+.qbox{ margin-top:20px; padding:20px; background: rgba(0,0,0,0.02); border-radius:14px; border:1px solid var(--border); }
+.qtitle{ font-size:16px; font-weight:700; margin-bottom:12px; line-height:1.4; }
+.opt{ display:flex; gap:10px; padding:12px; border:1px solid var(--border); border-radius:10px; background: var(--panel); margin-bottom:8px; cursor:pointer; align-items:center; }
+.opt:hover{ border-color: var(--primary); }
+.summary{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+.tile{ padding:16px; border:1px solid var(--border); border-radius:12px; background: var(--panel); text-align:center; }
+.kpi{ font-size:24px; font-weight:900; margin:0; }
+.badge{ padding:4px 10px; border-radius:99px; font-size:12px; font-weight:800; color:#fff; }
+.badge.ok{ background: var(--primary2); } .badge.no{ background: #ef4444; }
+.item{ padding:16px; border:1px solid var(--border); border-radius:12px; background: var(--panel); margin-bottom:12px; }
+.ans{ font-size:13px; margin:4px 0; }
+.muted{ color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="container"><div class="card"><div class="header"><div class="h1">Interactive Communication Quiz </div><div class="p">PLEASE ANSWER ALL QUESTIONS</div><div class="progress"><div class="bar" id="bar"></div></div></div><div class="body" id="app"></div></div></div>
+<script>
+const DATA={"title":"Interactive Communication Quiz ","desc":"PLEASE ANSWER ALL QUESTIONS","lang":"en","randQ":true,"randA":true,"questions":[{"q":"According to the source material, what makes a conversation between a father and his four children 'interpersonal' despite involving more than two people?","choices":["The length of time they have known each other.","The specific physical location where the communication occurs.","The relationship quality and the effort to comprehend and stay close.","The fact that it is a one-to-one interaction."],"answerIndex":0,"explain":"Consider the emotional bond and the mental attention given rather than the numerical count of people."},{"q":"In the communication continuum, which level is characterized by treating others as objects or non-humans with a significant social gap?","choices":["I-Thou communication","I-It communication","I-You communication","Selective communication"],"answerIndex":0,"explain":"Focus on the pronoun used for inanimate objects in the English language."},{"q":"A student is unable to focus on a lecture because they are extremely hungry. Which type of noise does this represent?","choices":["Physical noise","Psychological noise","Semantic noise","Physiological noise"],"answerIndex":0,"explain":"Think about noises that originate from the biological functions of the human body."},{"q":"According to the Interpersonal Theory by William Schutz, what are the three primary needs humans seek to fulfill through relationships?","choices":["Safety, Belonging, and Self-Esteem","Affection, Inclusion, and Control","Survival, Physicality, and Actualization","Clear, Precise, and Reliable communication"],"answerIndex":0,"explain":"Think of the needs to be loved, to belong to a group, and to have influence over others."},{"q":"Which level of Maslow’s Hierarchy reflects the drive to reach one's fullest individual potential?","choices":["Self-actualization","Self-esteem","Belongingness","Safety and Protection"],"answerIndex":0,"explain":"This is the peak of the pyramid where the goals become the most abstract."},{"q":"In nonverbal communication, what is the term for the study of body position and motion, such as gestures or posture?","choices":["Haptics","Proxemics","Kinesics","Chronemics"],"answerIndex":0,"explain":"This term shares a root with 'kinetic,' which relates to movement."},{"q":"Which example best illustrates the use of 'Artifacts' in nonverbal communication as described in the text?","choices":["A manager arriving $15$ minutes late to show authority.","A person wearing a specific football jersey to show their identity.","A teacher patting a student on the back to show approval.","An individual staying silent during a heated argument."],"answerIndex":0,"explain":"Focus on personal possessions or objects that signal who a person is."},{"q":"What percentage of communication is estimated to be nonverbal, according to the source?","choices":["$10\\%$ to $20\\%$","$30\\%$ to $50\\%$","$65\\%$ to $95\\%$","$100\\%$"],"answerIndex":0,"explain":"The source identifies nonverbal cues as representing the overwhelming majority of how we share meaning."},{"q":"Which type of nonverbal communication refers to the use of time, such as a boss arriving late to a meeting to indicate power?","choices":["Paralanguage","Chronemics","Environmental factors","Artifacts"],"answerIndex":0,"explain":"Look for the term derived from the Greek word for time."},{"q":"Why is 'Semantic Noise' a barrier to effective communication?","choices":["Because the environment is too loud for the receiver to hear.","Because the sender uses words or jargon that the receiver does not understand.","Because the receiver is not interested in the topic.","Because the message is sent through an unreliable medium."],"answerIndex":0,"explain":"Think about how technical language or 'jargon' can confuse someone outside of a specialized field."}]}; const TEXT={"start":"Start","next":"Next","prev":"Previous","finish":"Finish","retake":"Retake","review":"Review one-by-one","backToSummary":"Back to summary","score":"Your score","outOf":"out of","correct":"Correct","wrong":"Wrong","yourAnswer":"Your answer","correctAnswer":"Correct answer","explanation":"Explanation","unanswered":"Unanswered"}; const $=(s)=>document.querySelector(s);
+let state={mode:'start',idx:0,qs:[],ans:[]};
+function init(){
+  state.qs=DATA.questions.map(q=>({ ...q, shuffledChoices: q.choices.map((c,i)=>({c,i})), map: q.choices.map((_,i)=>i) }));
+  if(DATA.randA){ state.qs.forEach(q=>{ for(let i=q.shuffledChoices.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q.shuffledChoices[i],q.shuffledChoices[j]]=[q.shuffledChoices[j],q.shuffledChoices[i]]; } q.map=q.shuffledChoices.map(x=>x.i); }); }
+  if(DATA.randQ){ for(let i=state.qs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [state.qs[i],state.qs[j]]=[state.qs[j],state.qs[i]]; } }
+  state.ans=new Array(state.qs.length).fill(null); state.idx=0; renderStart();
+}
+function setBar(){ const p = state.mode==='quiz' ? (state.idx/state.qs.length)*100 : (state.mode==='start'?0:100); $('#bar').style.width=p+'%'; }
+function renderStart(){ state.mode='start'; setBar(); $('#app').innerHTML=`<div class="tile" style="margin-bottom:20px;"><div class="kpi">${state.qs.length}</div><div class="p">${TEXT.outOf} Questions</div></div><button class="btn btn-primary" style="width:100%" onclick="startQuiz()">${TEXT.start}</button>`; }
+window.startQuiz=()=>{ state.mode='quiz'; renderQuiz(); };
+function renderQuiz(){ setBar(); const q=state.qs[state.idx]; const choices = q.shuffledChoices.map((o,k)=>`<label class="opt"><input type="radio" name="o" value="${k}" ${state.ans[state.idx]===k?'checked':''}><div>${o.c}</div></label>`).join(''); const isLast = state.idx===state.qs.length-1; $('#app').innerHTML=`<div class="p" style="margin-bottom:10px;">Question ${state.idx+1} / ${state.qs.length}</div><div class="qbox"><div class="qtitle">${q.q}</div><div>${choices}</div></div><div style="display:flex; justify-content:space-between; margin-top:20px;"><button class="btn" onclick="nav(-1)" style="${state.idx===0?'visibility:hidden':''}">${TEXT.prev}</button><button class="btn btn-primary" onclick="nav(1)">${isLast?TEXT.finish:TEXT.next}</button></div>`; document.querySelectorAll('input[name="o"]').forEach(el=>{ el.onchange=(e)=>{ state.ans[state.idx]=parseInt(e.target.value); }; }); }
+window.nav=(d)=>{ if(d===1 && state.ans[state.idx]===null) return alert('Please select an answer'); if(d===1 && state.idx===state.qs.length-1) return finish(); state.idx+=d; renderQuiz(); };
+function finish(){ state.mode='result'; setBar(); let score=0; const list = state.qs.map((q,i)=>{ const userIdx = state.ans[i]; const realIdx = q.map[userIdx]; const isCor = realIdx === q.answerIndex; if(isCor) score++; const userText = userIdx!==null ? q.shuffledChoices[userIdx].c : TEXT.unanswered; const corText = q.choices[q.answerIndex]; return `<div class="item"><div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;"><div style="font-weight:700;font-size:14px;margin-right:10px;">${q.q}</div><span class="badge ${isCor?'ok':'no'}">${isCor?TEXT.correct:TEXT.wrong}</span></div><div class="ans"><b>${TEXT.yourAnswer}:</b> ${userText}</div>${!isCor ? `<div class="ans"><b>${TEXT.correctAnswer}:</b> ${corText}</div>` : ''}${q.explain ? `<div class="p" style="font-size:12px;margin-top:8px;background:rgba(0,0,0,0.03);padding:8px;border-radius:8px;"><b>${TEXT.explanation}:</b> ${q.explain}</div>` : ''}</div>`; }).join(''); const pct = Math.round((score/state.qs.length)*100); $('#app').innerHTML=`<div class="summary"><div class="tile"><div class="kpi">${score}/${state.qs.length}</div><div class="p">${TEXT.score}</div></div><div class="tile"><div class="kpi">${pct}%</div><div class="p">Percentage</div></div></div><button class="btn btn-primary" style="width:100%;margin-bottom:20px;" onclick="init()">${TEXT.retake}</button><div>${list}</div>`; }
+init();
+</script>
+</body>
+</html>
